@@ -37,6 +37,7 @@ jobs:
       uses: ./.github/actions/install-ci-scripts
       with:
         python-version: ${{ steps.setup-python.outputs.python-version }}
+        install-test-deps: true
     - name: Run pytest
       run: |
         ./ve1/bin/pytest scripts/src/submission/ scripts/src/report/ scripts/src/pullrequest/
