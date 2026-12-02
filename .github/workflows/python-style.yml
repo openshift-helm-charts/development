@@ -3,8 +3,10 @@ name: Python Style
 on:
   pull_request:
     paths:
-    # Only trigger on core script changes
     - 'scripts/**.py'
+    - 'scripts/Makefile'
+    - 'scripts/pyproject.toml'
+    - 'scripts/uv.lock'
 
 jobs:
   enforce:
