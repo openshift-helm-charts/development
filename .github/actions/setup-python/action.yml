@@ -20,7 +20,7 @@ runs:
   - shell: bash
     id: setup-python
     env:
-      PYTHON_VERSION: "3.10"
+      PYTHON_VERSION: "3.12"
     run: |
       uv python install "${PYTHON_VERSION}"
       echo "UV_PYTHON=${PYTHON_VERSION}" >> "$GITHUB_ENV"
