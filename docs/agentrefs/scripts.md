@@ -8,20 +8,20 @@ Python source for the CI scripts invoked by the workflows in [`.github/`](../../
 
 ## Setup and validation
 
-Everything runs through `scripts/Makefile` using two virtualenvs in `scripts/`: `venv.codestyle` (Black and Ruff, used by `format`/`lint`) and `venv.tools` (the CI scripts package and its test dependencies), both installed with uv from `scripts/uv.lock`. Run these commands from `scripts/`:
+Everything runs through `scripts/Makefile` using two virtualenvs in `scripts/`: `.venv` (the CI scripts package and its test dependencies) and `venv.lint` (Black and Ruff, used by `format`/`lint`), both installed with uv from `scripts/uv.lock`. Run these commands from `scripts/`:
 
 ```bash
-make venv.tools # Installs CI scripts to venv.tools. Append .always-reinstall after making changes.
+make install    # Installs CI scripts and test dependencies to .venv
 make format     # Installs dependencies before running style tools
 make lint       # Installs dependencies before running lint tools
 ```
 
 Code style is checked with Ruff (configured in `scripts/ruff.toml`); run `make format` before submitting.
 
-Unit tests for `scripts/src/` run with pytest. To run them locally, install the tools virtualenv (`make venv.tools` from `scripts/`) and run pytest from it:
+Unit tests for `scripts/src/` run with pytest. To run them locally, run `make install` from `scripts/` and run pytest from the environment it creates:
 
 ```bash
-./venv.tools/bin/pytest src/
+./.venv/bin/pytest src/
 ```
 
 ## Conventions
