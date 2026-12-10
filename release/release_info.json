@@ -1,11 +1,18 @@
 {
-  "version": "1.9.7",
+  "version": "1.10.0",
   "info": [
-    "Bump the core-scripts group in /scripts with 6 updates (#537) by @dependabot[bot]",
-    "Replace turnstyle with native GitHub concurrency for release job (#538) by @aycohen-ai",
-    "Bump the core-scripts group in /scripts with 9 updates (#542) by @dependabot[bot]",
-    "Stop showing JSONDecodeError in the PR comment (#540) by @aycohen-ai",
-    "Bump gitpython from 3.1.62 to 3.2.1 in /scripts (#544) by @dependabot[bot]"
+    "Install CI scripts with uv instead of pip (#557) by @aycohen-ai",
+    "Run CI scripts on Python 3.12 (#561) by @aycohen-ai",
+    "Require Python 3.12 for CI scripts (#562) by @aycohen-ai",
+    "Use chart name in E2E per-case commit messages (#558) by @komish",
+    "List PR files through one shared PyGithub helper (#459) (#543) by @aycohen-ai",
+    "Prune dead dependencies and move packaging metadata to PEP 621 (#551) by @aycohen-ai",
+    "Add a uv lockfile, without changing how anything is installed (#556) by @aycohen-ai",
+    "Remove requirements.txt and point Dependabot at uv (#560) by @aycohen-ai",
+    "Rename the Makefile install targets and document dev setup (#563) by @aycohen-ai",
+    "Bump semver from 3.1.2 to 3.1.3 in /scripts (#564) by @dependabot[bot]",
+    "Add aycohen-ai to OWNERS (#553) by @aycohen-ai",
+    "Add agent progressive disclosure docs and agentskills (#550) by @komish"
   ],
   "charts": {
     "development": {
