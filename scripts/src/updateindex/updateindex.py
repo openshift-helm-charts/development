@@ -1,4 +1,4 @@
-"""This files downloads and updates the Helm repository index data"""
+"""This file updates the Helm repository index data"""
 
 import argparse
 import base64
@@ -37,29 +37,29 @@ def _decode_chart_entry(chart_entry_encoded):
     return json.loads(chart_entry_str)
 
 
-def download_index(index_file, repository, branch):
-    """Download the index file to disk and retrieve its content.
+def load_index(index_file):
+    """Read the index file from the local checkout of the index branch.
+
+    raw.githubusercontent.com can serve a copy up to 5 minutes old, and updating a
+    stale copy drops the entries published in the meantime.
 
     Args:
         index_file (str): Path to the index file to update
-        repository (str): Name of the git Repository
-        branch (str): Git branch that hosts the Helm repository index
 
     Returns:
         dict: The current content of the index
     """
-    print(f"Downloading {index_file}")
-    r = requests.get(
-        f"https://raw.githubusercontent.com/{repository}/{branch}/{index_file}"
-    )
+    print(f"Reading {index_file}")
     now = datetime.now(timezone.utc).astimezone().isoformat()
 
-    if r.status_code == 200:
-        data = yaml.load(r.text, Loader=Loader)
-        data["generated"] = now
-    else:
-        data = {"apiVersion": "v1", "generated": now, "entries": {}}
+    try:
+        with open(index_file) as fd:
+            data = yaml.load(fd, Loader=Loader)
+    except FileNotFoundError:
+        print(f"[INFO] {index_file} not found, starting from an empty index")
+        return {"apiVersion": "v1", "generated": now, "entries": {}}
 
+    data["generated"] = now
     return data
 
 
@@ -175,28 +175,12 @@ def write_index_file(index_data, index_file):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "-b",
-        "--index-branch",
-        dest="index_branch",
-        type=str,
-        required=True,
-        help="Git branch that hosts the Helm repository index",
-    )
-    parser.add_argument(
         "-f",
         "--index-file",
         dest="index_file",
         type=str,
         required=True,
         help="index file to update",
-    )
-    parser.add_argument(
-        "-r",
-        "--repository",
-        dest="repository",
-        type=str,
-        required=True,
-        help="Name of the git Repository",
     )
     parser.add_argument(
         "-u",
@@ -229,7 +213,7 @@ def main():
     env = Env()
     web_catalog_only = env.bool("WEB_CATALOG_ONLY", False)
 
-    index_data = download_index(args.index_file, args.repository, args.index_branch)
+    index_data = load_index(args.index_file)
     update_index(
         index_data,
         args.version,
