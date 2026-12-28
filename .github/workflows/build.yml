@@ -675,9 +675,7 @@ jobs:
           source ve1/bin/activate
           cd $INDEX_DIR
           update-index \
-            --index-branch=${INDEX_BRANCH} \
             --index-file=${INDEX_FILE} \
-            --repository="${GITHUB_REPOSITORY}" \
             --chart-entry="${PREPARED_CHART_ENTRY}" \
             --chart-url="${PREPARED_CHART_URL}" \
             --version="${PREPARED_CHART_VERSION}"
